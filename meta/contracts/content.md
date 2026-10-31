@@ -168,7 +168,7 @@ logged as open questions in the post.
 
 ## Open questions
 
-- Tag vocabulary above is PROPOSED. Who assigns tags to the 38 untagged posts,
+- Tag vocabulary above is PROPOSED. Who assigns tags to the untagged posts,
   and does a topic tag that repeats the folder name add anything?
 - os-05 (Korean-only, not in nav, promises seven posts that do not exist):
   translate, move back to understudy, or keep as a reachable-by-URL draft?

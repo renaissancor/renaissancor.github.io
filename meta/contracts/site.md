@@ -42,9 +42,11 @@ listed dependencies.
 3. **Dependencies stay minimal.** `requirements.txt` holds only what the build
    needs; Playwright stays in `requirements-cv.txt`. Decision from commit
    d1d43b5a. The files themselves are the list.
-4. **Pin MkDocs below 2.0.** Material for MkDocs warns that MkDocs 2.0 removes
-   the plugin system. The local venv has mkdocs 1.6.1, material 9.7.7,
-   static-i18n 1.3.1. Do not upgrade across 2.0 without a logged decision.
+4. **Stay below MkDocs 2.0.** Material for MkDocs warns that MkDocs 2.0
+   removes the plugin system. `requirements.txt` carries no version pins, so
+   the installed versions are whatever `pip` resolved (`.venv/bin/pip list`
+   shows them). Do not upgrade across 2.0 without a logged decision; whether
+   to pin is an open question below.
 5. **i18n is suffix-based.** English is the default at `/`, Korean at `/ko/`
    from `*.ko.md`, with fallback to English. File names must not use a `.ko.`
    infix for anything that is not a translation (hence `cv-ko.pdf`, not
@@ -94,6 +96,8 @@ branch, and the commit message says what changed in the rendered output.
 
 - Should the typst binary install be recorded in `~/dotfiles` manifests so a
   fresh WSL gets it? (Outside this repo.)
+- Should `requirements.txt` pin versions (at least `mkdocs<2.0`)? Today it
+  does not, so CI and a fresh venv may resolve differently from the local one.
 - The local git branch `backup/local-pre-sync-2026-10-05` (pre-rewrite
   history, no merge base with `main`) still contains four files under
   `codes/` that the 2026-10-31 purge removed, plus the earlier

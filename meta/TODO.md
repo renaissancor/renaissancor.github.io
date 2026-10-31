@@ -22,7 +22,7 @@ falls under.
 | 10 | low | `docs/index.md` starts with a UTF-8 BOM | owner (CV is owner-only) | needs the owner; one byte |
 | 11 | low | `mkdocs.yml` nav comment promised `scale`/`measurement`/`llm-serving` tags that no post used, and kept an empty "Archive" comment | site | fixed on the renovation branch: the comment now points at `contracts/content.md` |
 | 12 | low | NWHeaders says TCP reserved is 6 bits (RFC 793); RFC 9293 defines 4 bits plus CWR/ECE. os-01 says kernel stack 4–12 KB; Windows x64 uses 24 KB, Linux 16 KB | author | D5: deferred. Needs source check by auditor before edit |
-| 13 | low | ml-02 lines 14–17 repeat the CNN/MLP/FC/MAC table now in gl-ml-systems lines 41–42 | author | PROPOSED: link instead of repeat |
+| 13 | low | ml-02 lines 14–17 hold a CNN/MLP/FC/MAC table; the CNN and MLP rows repeat gl-ml-systems lines 41–42 (FC and MAC are not in the glossary) | author | PROPOSED: link the two shared rows; add FC and MAC to the glossary or keep them local |
 | 14 | low | Network legacy posts overlap (TIME_WAIT in four posts, Nagle in two, NW0503+NW0504 both intro) | author | PROPOSED in `contracts/content.md` open questions; no decision |
 | 15 | low | `~/code/understudy/README.md` still carries the field-to-folder table (stale: lists `C_C++_Basics`, says `Machine_Learning` does not exist yet, lacks `Glossary`) | owner / understudy repo | D10: table moved here. Replace understudy's table with a link to `meta/contracts/content.md`. Other repo; not done here |
 | 16 | low | The local git branch `backup/local-pre-sync-2026-10-05` contains four purged `codes/` files; pushing it would undo the 2026-10-31 history purge | owner | decide: keep local, or delete. Never push |

@@ -30,14 +30,16 @@ post. The author never deploys.
 | Area | Owner role | Reads | Writes | Contract | Enforcement today |
 |---|---|---|---|---|---|
 | **Site** (build, deploy, theme, export) | `site` (`.claude/agents/site.md`) | everything | `mkdocs.yml` except the `nav:` block; `requirements.txt`, `requirements-cv.txt`; `hooks/`; `scripts/`; `docs/javascripts/`, `docs/stylesheets/`; `.gitignore`; `.github/`; `meta/contracts/site.md` | [`contracts/site.md`](contracts/site.md) | `scripts/check_site.py` enforced checks; CI runs it on push |
-| **Content** (posts) | `author` (`.claude/agents/author.md`) | everything | `docs/<Topic>/*.md` (not `docs/index*.md`); `docs/tags.md`; the `nav:` block of `mkdocs.yml`; `meta/contracts/content.md` | [`contracts/content.md`](contracts/content.md) | nav inclusion, link resolution, no BOM: enforced. Title, tags: **targets** (measured, not fatal) |
+| **Content** (posts) | `author` (`.claude/agents/author.md`) | everything | `docs/<Topic>/*.md` (not `docs/index*.md`); `docs/tags.md`; non-Markdown files under `docs/<Topic>/` that a post references (today: none; the eight orphan `.cpp` files need an assignment naming them); the `nav:` block of `mkdocs.yml`; `meta/contracts/content.md` | [`contracts/content.md`](contracts/content.md) | nav inclusion, link resolution, no BOM: enforced. Title, tags: **targets** (measured, not fatal) |
 | **Audit** (verification) | `auditor` (`.claude/agents/auditor.md`) | everything | nothing. Its report is its return value | [`contracts/audit.md`](contracts/audit.md) | none mechanical; the auditor is the enforcement for facts |
 
 The role files in `.claude/agents/` restate these write sets; if they ever
 disagree with this table, this table is wrong and both get fixed together.
 
-A role owns its contract file whole, but the "Rules" section changes only to
-record a decision the owner made, logged with a date in that contract.
+The site and author roles own their contract files whole, but a "Rules"
+section changes only to record a decision the owner made, logged with a date
+in that contract. The audit contract is owner-maintained (below), because the
+auditor writes nothing.
 
 Shared file, split by block: `mkdocs.yml` is site-owned, but the author may
 add, remove or reorder lines inside the `nav:` block and nothing else.
