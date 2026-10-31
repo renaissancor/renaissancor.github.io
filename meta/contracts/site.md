@@ -1,0 +1,117 @@
+# Contract: Site (build, deploy, theme, export)
+
+Owner role: `site` (`.claude/agents/site.md`). Last re-measured: 2026-10-31.
+
+## Purpose
+
+Turn `docs/` into the static site at https://renaissancor.github.io and keep
+the build deterministic: same sources, same output, on any machine with the
+listed dependencies.
+
+## What belongs here
+
+- `mkdocs.yml`, everything except the `nav:` block (theme, extensions,
+  plugins, i18n, hooks, extra assets).
+- `requirements.txt` (site build) and `requirements-cv.txt` (CV PDF export).
+- `hooks/typst_diagrams.py`: renders ```` ```typst ```` fences to inline SVG at
+  build time, cached under `.cache/typst-diagrams/`.
+- `scripts/build_cv_pdf.py`: renders the CV pages to `docs/cv.pdf` and
+  `docs/cv-ko.pdf` with headless Chromium. On demand only; never part of the
+  build.
+- `scripts/check_site.py`: the enforced checks and measured targets.
+- `docs/javascripts/nav-accordion.js`, `docs/stylesheets/typst.css`.
+- `.gitignore`, `.github/workflows/`.
+
+## What does not belong here
+
+- Post text, post front matter, the `nav:` block: content contract.
+- The CV text (`docs/index.md`, `docs/index.ko.md`): owner-only.
+- Drafts, diagrams-in-progress, scratch: `~/code/understudy`.
+- A `site/` directory in git: it is ignored and rebuilt.
+
+## Rules
+
+1. **Deploy is publishing.** `mkdocs gh-deploy` pushes to `gh-pages` on
+   GitHub. Run it only when the owner explicitly asks in the current session.
+   Never as a side effect of "finishing" a task.
+2. **Build before deploy, with the checks.** `scripts/check_site.py` must exit
+   0 on the machine that deploys. The typst hook swallows failures into a
+   visible error box so a missing `typst` binary ships a broken figure (this
+   happened on 2026-10-31, deployed os-01 showed the error). The check catches
+   it; the binary must be on `PATH`.
+3. **Dependencies stay minimal.** `requirements.txt` holds only what the build
+   needs (`mkdocs-material`, `mkdocs-static-i18n`). Playwright stays in
+   `requirements-cv.txt`. Decision from commit d1d43b5a.
+4. **Pin MkDocs below 2.0.** Material for MkDocs warns that MkDocs 2.0 removes
+   the plugin system. The local venv has mkdocs 1.6.1, material 9.7.7,
+   static-i18n 1.3.1. Do not upgrade across 2.0 without a logged decision.
+5. **i18n is suffix-based.** English is the default at `/`, Korean at `/ko/`
+   from `*.ko.md`, with fallback to English. File names must not use a `.ko.`
+   infix for anything that is not a translation (hence `cv-ko.pdf`, not
+   `cv.ko.pdf`).
+6. **The `nav:` block is the author's.** The site role may reformat it only
+   when a build break requires it, and says so in the commit.
+7. **Config comments point, they do not duplicate.** Taxonomy and tag rules
+   live in `contracts/content.md`; `mkdocs.yml` links there.
+8. **No CI deploy.** CI builds and checks; a human deploys.
+
+## How to validate
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+# typst: download the release binary and put it on PATH, e.g.
+#   curl -sSL -o /tmp/typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
+#   tar -xJf /tmp/typst.tar.xz -C /tmp && cp /tmp/typst-x86_64-unknown-linux-musl/typst ~/.local/bin/
+.venv/bin/python scripts/check_site.py      # strict build to a temp dir + checks
+.venv/bin/mkdocs serve                      # local preview at 127.0.0.1:8000
+.venv/bin/mkdocs gh-deploy                  # ONLY on explicit instruction
+```
+
+CV PDF (optional, heavy):
+
+```bash
+python -m venv .venv-cv && .venv-cv/bin/pip install -r requirements-cv.txt
+.venv-cv/bin/playwright install chromium
+.venv-cv/bin/python scripts/build_cv_pdf.py   # -> docs/cv.pdf, docs/cv-ko.pdf
+```
+
+"Done" for a site change: `check_site.py` exits 0 locally, CI is green on the
+branch, and the commit message says what changed in the rendered output.
+
+## Current state (measured 2026-10-31)
+
+| Measure | Value |
+|---|---|
+| Built pages | 95 `index.html` (47 English + 48 Korean incl. one Korean-only post) |
+| Strict build time | about 1.5 s (WSL2, warm cache) |
+| `gh-pages` tip | 2026-10-31 18:39 KST, "Deployed 6c4f2661" (a pre-rewrite SHA; page set equals `main`) |
+| Deployed defect | os-01 shows the typst error box on the live site until the next deploy from a machine with typst |
+| typst locally | 0.15.1 at `~/.local/bin/typst` (installed 2026-10-31) |
+| typst fences in posts | 1 (os-01) |
+| CI | `.github/workflows/check.yml`, build + check only, added 2026-10-31 |
+| Hook size | 68 lines; export script 171 lines; check script about 190 lines |
+
+## Open questions
+
+- Should the typst binary install be recorded in `~/dotfiles` manifests so a
+  fresh WSL gets it? (Outside this repo.)
+- `backup/local-pre-sync-2026-10-05` holds the purged `codes/` trees and a
+  different typst pilot. Keep as a local reference or delete? Must never be
+  pushed.
+- `.claude/settings.local.json` allows `git push` broadly, while rule 1 says
+  push is publishing. Narrow it, or rely on the rule?
+- `scripts/build_cv_pdf.py` docstring and `requirements-cv.txt` say
+  `cv.ko.pdf`; the code writes `cv-ko.pdf`. Docstring fix is in `TODO.md`.
+
+## Decision log
+
+- 2026-06-20 (commit 72b54e86): no `gh-deploy` without installing
+  `requirements.txt` first; GitHub Actions deploy deferred.
+- 2026-07-20 (commit d1d43b5a): Playwright kept out of `requirements.txt`;
+  PDF export is manual; `cv-ko.pdf` naming to avoid the i18n suffix.
+- 2026-09-04 (commit 57f352fa): typst rendering as a build hook with a
+  content-hash cache, replacing the uncommitted `scripts/build_diagrams.py`
+  pilot.
+- 2026-10-31: D6, install typst on WSL and enforce "no typst error in built
+  HTML". D12, add `scripts/check_site.py` and a build-only GitHub Actions
+  workflow. D9, `mkdocs.yml` is site-owned except the `nav:` block.
