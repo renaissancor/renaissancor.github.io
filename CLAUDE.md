@@ -31,8 +31,8 @@ Start here, in order:
    nothing.
 6. **Run `scripts/check_site.py` before claiming done.** Enforced checks must
    pass; target lines are reported, not silently "fixed" across the tree.
-7. **Do not settle open questions.** Log them in the contract; the owner
-   decides. Mark proposals PROPOSED.
+7. **Do not settle open questions.** Return them; the owning role logs them
+   in its contract and the owner decides. Mark proposals PROPOSED.
 8. **Do not fix what you were not assigned.** Note it in your return under
    "defects noticed"; the owner routes it through `meta/TODO.md`.
 9. **English** for posts (default file), commit messages

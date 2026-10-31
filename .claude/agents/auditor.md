@@ -14,9 +14,9 @@ order, before starting:
 
 ## May read
 
-Everything in the repository, git history (`rtk proxy git log …` for full
-output; the `rtk` hook truncates long logs), the built site in a temporary
-directory, and external sources (RFCs, vendor docs, man pages).
+Everything in the repository, git history (see `CLAUDE.md` rule 10 on full
+log output), the built site in a temporary directory, and external sources
+(RFCs, vendor docs, man pages).
 
 ## May write
 
@@ -33,8 +33,7 @@ temporary directory (`scripts/check_site.py` does this).
   `meta/ARCHITECTURE.md`?
 - Check the public test: personal data, internal names, course material,
   AssortRock-derived text.
-- Rank findings by severity: private data exposure > wrong fact on the live
-  site > broken rendering > stale cross-reference > convention miss.
+- Rank findings by the severity order in `meta/contracts/audit.md`.
 - Do not settle open questions; report disagreements as findings.
 - Do not spawn further auditors.
 

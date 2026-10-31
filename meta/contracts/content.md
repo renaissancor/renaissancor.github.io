@@ -72,13 +72,17 @@ Site-only folders with no field: `Cpp`, `Setup`.
 
 ### Naming
 
-- New posts: `<prefix>-NN-<slug>.md`, lowercase, hyphens. Prefixes in use:
-  `os`, `win`, `cpp`, `ds`, `asm`, `arch`, `db`, `dist`, `ml`, `nw`, `algo`;
-  glossaries `gl-<topic>.md`. Numbers are stable; a gap is fine (os-02 was
-  unpublished and the number is not reused).
-- Legacy names (`NW0503.md`, `Parametric_Search.md`) are grandfathered. URL
-  breakage on rename is acceptable for this personal wiki (commit 2ce07434),
-  but renaming is content work that needs an assignment.
+- New posts: `<prefix>-NN-<slug>.md`, lowercase, hyphens. Prefixes in use
+  today: `os`, `win`, `cpp`, `ds`, `asm`, `arch`, `db`, `dist`, `ml`;
+  glossaries `gl-<topic>.md`. Reserved for the planned series: `nw`, `algo`.
+  Numbers are stable; a gap is fine (os-02 was unpublished and the number is
+  not reused).
+- Not following the scheme, and grandfathered until renamed by assignment:
+  the 9 legacy network files (`NW0503.md` … `Wireshark.md`),
+  `Parametric_Search.md`, two unnumbered slugs
+  (`nw-tcp-loss-signals-and-round-trips.md`, `gpu-kernel-dsl-triton.md`),
+  and the 5 Setup guides (`<Name>_setup.md`). 17 files in all. URL breakage
+  on rename is acceptable for this personal wiki (commit 2ce07434).
 - Korean translation: same name with `.ko.md`. A Korean-only post has no
   English default and is a **target violation** (os-05 today).
 
@@ -86,8 +90,8 @@ Site-only folders with no field: `Cpp`, `Setup`.
 
 ```yaml
 ---
-title: "Human-readable title"      # required (target: 29/46 have it)
-tags: [concern, ...]               # at least one (target: 8/46 have it)
+title: "Human-readable title"      # required (target; see current state)
+tags: [concern, ...]               # at least one (target; see current state)
 ---
 ```
 
@@ -112,10 +116,14 @@ documents are English. Discussion with the owner may be Korean.
 
 ### Voice and structure
 
-Two voices coexist and both are accepted: textbook (os-01, os-03, asm-02,
-cpp-06, ds-03, legacy network posts) and self-test correction with `**Open:**`
-markers (all Architecture and Data_Systems posts, dist-01, os-04, nw-tcp).
-A post ends with the questions it leaves open, not with a summary.
+Two voices coexist and both are accepted: textbook (os-03, asm-02, asm-04,
+cpp-06, ds-03, win-04, win-08, legacy network posts) and self-test correction
+with `**Open:**` markers (all Architecture and Data_Systems posts, dist-01,
+os-04, nw-tcp, gpu-kernel-dsl-triton, and the GIL tail of os-01). A post ends
+with the questions it leaves open, not with a summary. A `fundamentals` post
+ends with three recall questions; a "Key questions" block at the top with
+answers later (ml-02) does not satisfy that rule as written (open question
+below).
 
 Source footers: posts derived from 윤성우, 《윈도우즈 시스템 프로그래밍》 carry
 the footer that names it. The footer must be true of the post (os-03's is
@@ -129,8 +137,9 @@ CV: no internal system names, rounded figures only (commit d1d43b5a).
 
 ## How to validate
 
-1. `scripts/check_site.py` exits 0 (nav, links, BOM, build) and the target
-   lines for the post you touched are satisfied (title, tags).
+1. `scripts/check_site.py` exits 0 (all enforced checks, listed in
+   `meta/ARCHITECTURE.md`) and the target lines for the post you touched are
+   satisfied (title, tags).
 2. Every factual claim either cites a source the author opened in this
    session, or is marked `**Open:**`. The auditor re-checks; the author does
    not audit their own post.
@@ -150,8 +159,8 @@ logged as open questions in the post.
 | With `title:` | 29 (missing: 9 legacy network, Parametric_Search, db-01, db-02, 5 Setup) |
 | With tags | 8; 13 distinct tags |
 | Korean-only | 1 (os-05) |
-| Legacy file names | 10 (9 network + Parametric_Search) |
-| Posts ending with recall questions | 2 (ml-01, ml-02) |
+| Files outside the `<prefix>-NN-<slug>` scheme | 17 (9 network + Parametric_Search + 2 unnumbered slugs + 5 Setup) |
+| Posts ending with recall questions | 1 (ml-01). ml-02 is tagged `fundamentals` but opens with "Key questions" and ends with "Gotchas" |
 | Posts with a "where this shows up in systems" section | 1 (gpu-kernel-dsl-triton) |
 | Posts with a sources section | 0 |
 | typst figures | 1 (os-01) |
@@ -173,6 +182,9 @@ logged as open questions in the post.
 - Should the understudy "admission test" (findable in official docs in 30 s
   means it stays a note) apply to glossary pages? Today it does not; the
   owner rated vocabulary as high value (2026-10-14).
+- Does a "Key questions" block at the top plus an "Answers" section (ml-02)
+  satisfy the `fundamentals` rule "ends with three recall questions", or must
+  the questions be at the end? Until decided, ml-02 is a target violation.
 
 ## Decision log
 

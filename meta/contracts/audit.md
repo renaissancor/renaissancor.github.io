@@ -28,6 +28,8 @@ Authors never audit their own work.
   violates (a contract section, or a source that contradicts the claim).
 - Settling open questions. A disagreement between two documents is reported
   as a finding and logged as an open question by the owning role.
+- Maintaining this contract. It is owner-maintained (`meta/ARCHITECTURE.md`);
+  the auditor proposes changes in its report.
 
 ## Rules
 
@@ -74,9 +76,9 @@ summary naming the single worst finding.
 
 | Measure | Value |
 |---|---|
-| Audits on record | 2026-10-14 (95 old posts, in `.omc/research/blog-audit-2026-10-14/`, untracked); 2026-10-31 Stage 1 renovation audit (three read-only agents: setup docs, content overlap, git history) |
-| Findings from the 2026-10-31 audit still open | listed in `meta/TODO.md` |
-| Posts verified against a named source since 2026-06 | win-08 (Microsoft docs, b8aaedef); glossary pages (external check, 2190e9d3). Others carry `Confidence:` trailers in commit bodies only |
+| Audits on record | 2026-10-14 (95 posts per its `00-summary.md` line 3, in `.omc/research/blog-audit-2026-10-14/`, untracked); 2026-10-31 Stage 1 renovation audit (three read-only agents: setup docs, content overlap, git history) and Stage 2 docs audit (one agent; its findings were fixed the same day) |
+| Findings from the 2026-10-31 audits still open | listed in `meta/TODO.md` |
+| Posts verified against a named source, recorded in git | win-08 (Microsoft docs, b8aaedef). The glossary pages were checked in-session on 2026-10-31 but commit 2190e9d3 does not say so. Others carry `Confidence:` trailers in commit bodies only |
 | Mechanical checks | `scripts/check_site.py`, see `contracts/site.md` |
 
 ## Open questions

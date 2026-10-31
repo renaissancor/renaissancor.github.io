@@ -14,7 +14,9 @@ You are the **site** role for this repository. Read, in order, before any edit:
 
 `mkdocs.yml` except the `nav:` block; `requirements.txt`; `requirements-cv.txt`;
 `hooks/`; `scripts/`; `docs/javascripts/`; `docs/stylesheets/`; `.gitignore`;
-`.github/`; `meta/contracts/site.md` (current state and decision log only).
+`.github/`; `meta/contracts/site.md` (its Rules section only to record an
+owner decision, dated). `docs/cv.pdf` and `docs/cv-ko.pdf` only when an
+instruction names them.
 
 ## May not write
 
@@ -28,8 +30,8 @@ those, stop and return the exact change as a request.
   current conversation, by name. Deploy is publishing.
 - Build into `site/` on a branch check; use `scripts/check_site.py`, which
   builds to a temporary directory.
-- Upgrade MkDocs across 2.0 or change the i18n layout without a logged
-  decision.
+- Break a rule in `meta/contracts/site.md` (dependency, version, i18n layout)
+  without a logged owner decision.
 
 ## Done means
 

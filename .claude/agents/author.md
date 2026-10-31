@@ -15,7 +15,8 @@ You are the **author** role for this repository. Read, in order, before any edit
 
 `docs/<Topic>/*.md` and their `.ko.md` translations; `docs/tags.md`; the
 `nav:` block of `mkdocs.yml` (lines only, nothing outside the block);
-`meta/contracts/content.md` (current state, open questions, decision log).
+`meta/contracts/content.md` (its Rules section only to record an owner
+decision, dated).
 
 ## May not write
 
