@@ -1,0 +1,30 @@
+# Build and check only. Deploy stays manual (mkdocs gh-deploy by the owner);
+# see meta/contracts/site.md.
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # typst renders the ```typst fences; without it the hook ships an error
+      # box and scripts/check_site.py fails. Pinned to the version used locally.
+      - name: Install typst
+        run: |
+          curl -sSL -o typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
+          tar -xJf typst.tar.xz
+          echo "$PWD/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+
+      - run: python scripts/check_site.py
