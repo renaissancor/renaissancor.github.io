@@ -50,9 +50,9 @@ Every field of the IPv4, TCP, and UDP headers on a 32-bit ruler. One row is 4 by
 +---------------------------------------------------------------+
 |                   Acknowledgement Number                      |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|Header |  Reserved |U|A|P|R|S|F|        Window Size            |
-|       |           |R|C|S|S|Y|I|                               |
-|Length |  Bits     |G|K|H|T|N|N|    Advertisement Window       |
+|Header | Rsv |A|C|E|U|A|P|R|S|F|        Window Size            |
+|       |     |E|W|C|R|C|S|S|Y|I|                               |
+|Length |Bits | |R|E|G|K|H|T|N|N|    Advertisement Window       |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |           Check Sum           |      Urgent Pointer           | 
 +-------------------------------+-------------------------------+
@@ -68,7 +68,10 @@ Every field of the IPv4, TCP, and UDP headers on a 32-bit ruler. One row is 4 by
 | `Sequence Number` | 32 | byte position of this segment's first data byte in **my** stream |
 | `Acknowledgement Number` | 32 | next byte I expect from **the other side** |
 | `Header Length` | 4 | in 32-bit words, same as IP |
-| `Reserved` | 6 | always 0 |
+| `Reserved` | 3 | always 0 |
+| `AE` | 1 | Accurate ECN (RFC 9768; formerly NS) |
+| `CWR` | 1 | Congestion Window Reduced (ECN, RFC 3168) |
+| `ECE` | 1 | ECN-Echo (ECN, RFC 3168) |
 | `URG` | 1 | `Urgent Pointer` is valid |
 | `ACK` | 1 | `Acknowledgement Number` is valid; set on every segment after the first SYN |
 | `PSH` | 1 | hand the data to the application now |
