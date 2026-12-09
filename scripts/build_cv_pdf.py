@@ -15,7 +15,7 @@ Usage:
     python -m venv .venv-cv && source .venv-cv/bin/activate
     pip install -r requirements-cv.txt
     playwright install chromium          # one-time, downloads Chromium
-    python scripts/build_cv_pdf.py               # -> docs/cv.pdf, docs/cv.ko.pdf
+    python scripts/build_cv_pdf.py               # -> docs/cv.pdf, docs/cv-ko.pdf
     python scripts/build_cv_pdf.py --lang en     # English only
     python scripts/build_cv_pdf.py --out dist    # write into dist/ instead
 
