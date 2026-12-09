@@ -250,7 +250,7 @@ Use `uv tool install` for CLI tools you want available globally (modern replacem
 
 ```bash
 # Example: MkDocs for static site generation (this site)
-uv tool install "mkdocs>=1.6,<2.0" --with mkdocs-material
+uv tool install "mkdocs>=1.6,<2.0" --with mkdocs-material --with mkdocs-static-i18n
 
 # Verify
 mkdocs --version
