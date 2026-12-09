@@ -20,3 +20,4 @@ __pycache__/
 # scripts/build_cv_pdf.py but ARE committed so the site can serve them. 
 # typst diagram build cache (hooks/typst_diagrams.py)
 .cache/
+.omx/
