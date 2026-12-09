@@ -179,6 +179,8 @@ logged as open questions in the post.
   republished originals? PROPOSED: merge NW0503+NW0504, cross-link the rest.
 - win-04 is named `-and-iocp` but IOCP moved to win-08; win-08 promises
   io_uring and RIO posts. Rename and trim, or wait for the series?
+  Note (2026-12-10): the promise sentences were trimmed per `TODO.md` #3
+  in bb0d2e97; rename vs. wait-for-the-series is still open.
 - Should the understudy "admission test" (findable in official docs in 30 s
   means it stays a note) apply to glossary pages? Today it does not; the
   owner rated vocabulary as high value (2026-10-14).
