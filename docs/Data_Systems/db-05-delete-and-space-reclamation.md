@@ -78,3 +78,25 @@ Decompressing *twice* the data took 0.1 s; the delete-aware scan took 200 times 
 A remote-file cache does not help here: it holds the compressed bytes, so it removes only the download (76 s → 41 s on the second run, 1.8 GB → 0.7 MB received). Copying the live rows into in-memory tables once (270 M rows, about 2 minutes, 30 GB) took the same query to 0.5 s, because the copy is the one scan that pays for the deletes.
 
 **Open:** why the positional-delete scan is this slow and this serial — loading the delete file per data file, one thread per file, or the scan itself — and whether compaction alone brings direct reads near the 0.1 s case.
+
+## The same scans also run past the engine's memory limit
+
+A DuckDB `memory_limit` bounds the buffer manager, not the process. Four delete-file Iceberg scans at once, with `memory_limit` at 16 GB inside a 24 GB container, took the process to 24.4 GB, all of it anonymous memory: no spill files, no page cache, and DuckDB never spilled because by its own count it was under the limit. The container's cap killed the server, twice in a few minutes of real traffic. Memory fell back to 1.5 GB after the queries, so it is transient, not a leak.
+
+Lowering the engine limit therefore does not reliably prevent the kill. Fewer concurrent scans, a larger cap, or not scanning per query do.
+
+**Open:** what allocates outside the buffer manager during a delete-file scan, and whether plain `read_parquet` of the same files does the same.
+
+## The in-memory copy is about 7× the bytes downloaded
+
+Loading every table a dashboard reads into DuckDB's in-memory database fetches, per Parquet file, the footer and then only the needed columns' chunks by HTTP range request, plus the delete files whole. Rows masked by delete files are still fetched, then dropped. The live rows are stored in DuckDB's own columnar layout, uncompressed by default for an in-memory database.
+
+| Full load, three runs | Value |
+| --- | --- |
+| Received from the object store | 13.6 GB |
+| Resident in RAM | 92–96 GB |
+| Time | 216–245 s, about 60 MB/s |
+
+Thread count barely moved it (48 threads 216–245 s, 64 threads 239–260 s): the load is bound by the Iceberg read, like the queries were.
+
+**Open:** what `ATTACH ':memory:' (COMPRESS)` saves in RAM and costs per query.
