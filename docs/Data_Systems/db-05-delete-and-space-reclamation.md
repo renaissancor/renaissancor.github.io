@@ -61,3 +61,20 @@ This is an ordinary production shape rather than a contrived one: a time-series 
 
 
 **Open:** does the index bloat survive a non-monotonic key (uuid, hash)? Prediction: no, since new keys scatter into existing pages — but that is a guess. And confirm in the source that Postgres btree never merges underfull pages, rather than inferring it from one result. Original measurement plan, now done — `pg_total_relation_size` before a 90% delete, after it, after `VACUUM`, and after `VACUUM FULL`, expecting a change only at the last step.
+
+## The read side: merge-on-read deletes cost every scan until compaction, and they cost more than decompression
+
+Tombstones make deletes cheap to write and expensive to read. Iceberg's merge-on-read is the same trade on a lakehouse: a positional delete file marks rows as gone, and every reader opens the data files *and* the delete files and drops the marked positions, on every query, until compaction rewrites the data.
+
+A daily batch that reloads a day by appending a fresh copy and masking the old one with a delete file doubles the rows each scan touches. One weekday of an event table, 7.3 M live rows: two identical data files (63 row groups, 213 MB ZSTD each) plus a delete file covering the whole first file. Decoding five columns (`count(*), sum(hash(...))`) in DuckDB 1.5 on 64 threads, files already cached in RAM:
+
+| Read | Time |
+| --- | --- |
+| Both data files directly with `read_parquet`, 14.6 M rows, no deletes | 0.1 s |
+| The same files through the Iceberg scan, with the delete file | 20–22 s |
+
+Decompressing *twice* the data took 0.1 s; the delete-aware scan took 200 times longer, and only 18–22 of 64 cores were busy. Across the table, 59% of stored rows were marked deleted. In the slowest query, the scans took 67 s of the total and every join, group and sort together took under 2 s.
+
+A remote-file cache does not help here: it holds the compressed bytes, so it removes only the download (76 s → 41 s on the second run, 1.8 GB → 0.7 MB received). Copying the live rows into in-memory tables once (270 M rows, about 2 minutes, 30 GB) took the same query to 0.5 s, because the copy is the one scan that pays for the deletes.
+
+**Open:** why the positional-delete scan is this slow and this serial — loading the delete file per data file, one thread per file, or the scan itself — and whether compaction alone brings direct reads near the 0.1 s case.
