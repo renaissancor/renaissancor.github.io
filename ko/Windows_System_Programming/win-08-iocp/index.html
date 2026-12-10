@@ -1095,6 +1095,8 @@
       
         
       
+        
+      
     
     
     
@@ -1206,6 +1208,34 @@
     
   
     TLB, Page Faults, and Copy-on-Write
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Operating_Systems/os-07-shared-nothing-event-loop-workers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared-Nothing Event-Loop Workers
   
 
     
@@ -3107,8 +3137,8 @@ queues ("strands"), or hand parsed packets to a dedicated logic thread. The
 I/O pool is fungible by design, so ownership of state has to be rebuilt above
 it. Linux's <code>io_uring</code> takes the opposite approach. A ring belongs to one
 thread and completions come back to that thread, so a server can make the
-I/O thread and the state owner the same thread. That contrast is the subject
-of the io_uring post in this series.</p>
+I/O thread and the state owner the same thread. This post does not go
+further into io_uring.</p>
 <h3 id="accepting-connections-acceptex">Accepting connections: <code>AcceptEx</code></h3>
 <p>A blocking <code>accept</code> loop on a separate thread works, but it serialises
 accepts and does not use the port. <code>AcceptEx</code> makes accept an overlapped
@@ -3213,15 +3243,15 @@ scales with active connections instead of all connections.</p>
 <tr>
 <td>RIO</td>
 <td>request and completion queues, registered buffers</td>
-<td>(later post)</td>
+<td>not covered here</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<p><em>Part 1 extends the IOCP section of <a href="../win-04-async-io-and-iocp/">win-04</a>,
-which follows 윤성우, 《윈도우즈 시스템 프로그래밍》. Part 2 is server practice
-added on top of it.</em></p>
+<p><em>Part 1 began as the IOCP section of <a href="../win-04-async-io-and-iocp/">win-04</a>,
+which follows 윤성우, 《윈도우즈 시스템 프로그래밍》, and was moved here with
+corrections. Part 2 is server practice added on top of it.</em></p>
 
 
 

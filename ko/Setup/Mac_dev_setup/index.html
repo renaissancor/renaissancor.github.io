@@ -1095,6 +1095,8 @@
       
         
       
+        
+      
     
     
     
@@ -1206,6 +1208,34 @@
     
   
     TLB, Page Faults, and Copy-on-Write
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Operating_Systems/os-07-shared-nothing-event-loop-workers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared-Nothing Event-Loop Workers
   
 
     
@@ -3225,7 +3255,7 @@ terminals, Python tooling, and an AI coding harness.</p>
 </tr>
 <tr>
 <td><strong>node</strong></td>
-<td>JavaScript runtime (v26.x as of August 2026)</td>
+<td>JavaScript runtime (v26 LTS as of December 2026)</td>
 </tr>
 <tr>
 <td><strong>gh</strong></td>
@@ -3320,7 +3350,7 @@ harness, the rtk token proxy, Serena MCP, skills, and scheduled automation.</p>
 <h3 id="uv-tool-global-python-cli-tools">uv tool — Global Python CLI Tools</h3>
 <p>Use <code>uv tool install</code> for CLI tools you want available globally (modern replacement for <code>pipx</code>). The tool runs in its own isolated environment — no virtual env activation needed.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Example: MkDocs for static site generation (this site)</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s2">"mkdocs&gt;=1.6,&lt;2.0"</span><span class="w"> </span>--with<span class="w"> </span>mkdocs-material
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s2">"mkdocs&gt;=1.6,&lt;2.0"</span><span class="w"> </span>--with<span class="w"> </span>mkdocs-material<span class="w"> </span>--with<span class="w"> </span>mkdocs-static-i18n
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># Verify</span>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>mkdocs<span class="w"> </span>--version
@@ -3338,7 +3368,7 @@ unpinning.</p>
 <hr />
 <h2 id="11-node">11. Node</h2>
 <p>Node is installed as a standalone formula. For projects requiring a specific version, declare it in <code>package.json</code> <code>engines</code> or a <code>.nvmrc</code> and let your editor enforce it.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>node<span class="w"> </span>--version<span class="w">    </span><span class="c1"># v26.x</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>node<span class="w"> </span>--version<span class="w">    </span><span class="c1"># v26.x (v26 LTS as of December 2026)</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>npm<span class="w"> </span>--version
 </code></pre></div>
 <hr />

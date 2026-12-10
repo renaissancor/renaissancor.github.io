@@ -1095,6 +1095,8 @@
       
         
       
+        
+      
     
     
     
@@ -1206,6 +1208,34 @@
     
   
     TLB, Page Faults, and Copy-on-Write
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Operating_Systems/os-07-shared-nothing-event-loop-workers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared-Nothing Event-Loop Workers
   
 
     
@@ -2738,9 +2768,9 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>+---------------------------------------------------------------+
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">|</span><span class="w">                   </span>Acknowledgement<span class="w"> </span>Number<span class="w">                      </span><span class="p">|</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">|</span>Header<span class="w"> </span><span class="p">|</span><span class="w">  </span>Reserved<span class="w"> </span><span class="p">|</span>U<span class="p">|</span>A<span class="p">|</span>P<span class="p">|</span>R<span class="p">|</span>S<span class="p">|</span>F<span class="p">|</span><span class="w">        </span>Window<span class="w"> </span>Size<span class="w">            </span><span class="p">|</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">|</span><span class="w">       </span><span class="p">|</span><span class="w">           </span><span class="p">|</span>R<span class="p">|</span>C<span class="p">|</span>S<span class="p">|</span>S<span class="p">|</span>Y<span class="p">|</span>I<span class="p">|</span><span class="w">                               </span><span class="p">|</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">|</span>Length<span class="w"> </span><span class="p">|</span><span class="w">  </span>Bits<span class="w">     </span><span class="p">|</span>G<span class="p">|</span>K<span class="p">|</span>H<span class="p">|</span>T<span class="p">|</span>N<span class="p">|</span>N<span class="p">|</span><span class="w">    </span>Advertisement<span class="w"> </span>Window<span class="w">       </span><span class="p">|</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">|</span>Header<span class="w"> </span><span class="p">|</span><span class="w"> </span>Rsv<span class="w"> </span><span class="p">|</span>A<span class="p">|</span>C<span class="p">|</span>E<span class="p">|</span>U<span class="p">|</span>A<span class="p">|</span>P<span class="p">|</span>R<span class="p">|</span>S<span class="p">|</span>F<span class="p">|</span><span class="w">        </span>Window<span class="w"> </span>Size<span class="w">            </span><span class="p">|</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">|</span><span class="w">       </span><span class="p">|</span><span class="w">     </span><span class="p">|</span>E<span class="p">|</span>W<span class="p">|</span>C<span class="p">|</span>R<span class="p">|</span>C<span class="p">|</span>S<span class="p">|</span>S<span class="p">|</span>Y<span class="p">|</span>I<span class="p">|</span><span class="w">                               </span><span class="p">|</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">|</span>Length<span class="w"> </span><span class="p">|</span>Bits<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="p">|</span>R<span class="p">|</span>E<span class="p">|</span>G<span class="p">|</span>K<span class="p">|</span>H<span class="p">|</span>T<span class="p">|</span>N<span class="p">|</span>N<span class="p">|</span><span class="w">    </span>Advertisement<span class="w"> </span>Window<span class="w">       </span><span class="p">|</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="p">|</span><span class="w">           </span>Check<span class="w"> </span>Sum<span class="w">           </span><span class="p">|</span><span class="w">      </span>Urgent<span class="w"> </span>Pointer<span class="w">           </span><span class="p">|</span><span class="w"> </span>
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>+-------------------------------+-------------------------------+
@@ -2779,8 +2809,23 @@
 </tr>
 <tr>
 <td><code>Reserved</code></td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
 <td>always 0</td>
+</tr>
+<tr>
+<td><code>AE</code></td>
+<td style="text-align: right;">1</td>
+<td>Accurate ECN (RFC 9768; formerly NS)</td>
+</tr>
+<tr>
+<td><code>CWR</code></td>
+<td style="text-align: right;">1</td>
+<td>Congestion Window Reduced (ECN, RFC 3168)</td>
+</tr>
+<tr>
+<td><code>ECE</code></td>
+<td style="text-align: right;">1</td>
+<td>ECN-Echo (ECN, RFC 3168)</td>
 </tr>
 <tr>
 <td><code>URG</code></td>
