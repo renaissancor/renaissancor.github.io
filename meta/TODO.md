@@ -10,7 +10,7 @@ falls under.
 
 | # | Sev | Item | Owner role | Status / approval needed |
 |---|---|---|---|---|
-| 1 | high | Live site shows a typst error box on os-01 (deployed 2026-10-31 18:39 from a machine without typst) | site | typst installed on WSL and the check added (D6). **Needs a deploy** from this machine; deploy is owner-triggered |
+| 1 | high | Live site shows a typst error box on os-01 (deployed 2026-10-31 18:39 from a machine without typst) | site | **Fixed 2026-12-10**: redeployed from this machine (typst installed); the built os-01 page has its diagrams and no error box |
 | 2 | high | os-05 is Korean-only, not in nav, built only under `/ko/`, and its series map promises linux-01..04, win-07, win-09, os-06 and a "Linux Systems" section that do not exist | author | D4: deferred. Options: write the English default and add to nav; move back to understudy; keep as a URL-only draft |
 | 3 | medium | win-08 line 290 says Part 1 "extends the IOCP section of win-04"; win-04 no longer has one. win-08 lines 199 and 286 promise io_uring and RIO posts. win-04 file name still says `-and-iocp` | author | **Text fixed 2026-12-10** (bb0d2e97): footer and io_uring/RIO promises. Still open: win-04 rename vs. wait for the series (see `contracts/content.md`) |
 | 4 | medium | Eight orphaned `.cpp` files under `docs/Windows_System_Programming/src/` are served publicly and referenced by no post. Provenance unchecked (look like 윤성우 book exercises) | author | needs approval (deletion). Check provenance first |
