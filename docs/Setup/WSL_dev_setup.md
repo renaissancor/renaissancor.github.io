@@ -123,7 +123,7 @@ source ~/.zshrc
 nvm install --lts
 nvm use --lts
 
-# Verify (v24+ LTS as of 2026)
+# Verify (v26.x; v26 LTS as of December 2026)
 node -v
 ```
 
@@ -309,7 +309,7 @@ claude
 - [ ] `build-essential` and `git` installed
 - [ ] zsh + Oh My Zsh installed and default
 - [ ] Git configured, SSH key added to GitHub, `gh` authenticated
-- [ ] `node` via nvm (v24+ LTS), `uv` installed
+- [ ] `node` via nvm (v26 LTS as of December 2026), `uv` installed
 - [ ] Claude Code installed and logged in
 - [ ] Harness layer configured per [Harness_setup.md](./Harness_setup.md) (plugins, Codex, Serena)
 - [ ] Clipboard shims and wslu installed

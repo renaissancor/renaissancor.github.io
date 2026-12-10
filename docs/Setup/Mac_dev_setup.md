@@ -138,7 +138,7 @@ brew install duckdb postgresql@16 mysql
 |---|---|
 | **uv** | Fast Python package and project manager — the default for every Python project |
 | **pixi** | Conda-based cross-language environment manager (GPU/ML projects) |
-| **node** | JavaScript runtime (v26.x as of August 2026) |
+| **node** | JavaScript runtime (v26 LTS as of December 2026) |
 | **gh** | GitHub CLI — PRs, issues, API from the terminal |
 | **jq / ripgrep / tmux** | JSON wrangling, fast search, persistent sessions |
 | **ffmpeg** | Media pipelines (frame/audio extraction) |
@@ -274,7 +274,7 @@ mkdocs gh-deploy    # deploy directly to GitHub Pages
 Node is installed as a standalone formula. For projects requiring a specific version, declare it in `package.json` `engines` or a `.nvmrc` and let your editor enforce it.
 
 ```bash
-node --version    # v26.x
+node --version    # v26.x (v26 LTS as of December 2026)
 npm --version
 ```
 
