@@ -82,7 +82,7 @@ On 64-bit Windows the **GS segment register** is permanently pointed at the curr
 )
 ```
 
-Every thread also has a dedicated **kernel stack** (typically 4–12 KB). Because a context switch can occur even while the thread is executing kernel-mode code, the kernel cannot use a shared stack; each thread must have its own place to save its kernel-mode state.
+Every thread also has a dedicated **kernel stack** (24 KB on x64 Windows, 12 KB on 32-bit x86 Windows; 16 KB on x86-64 Linux since 3.15). Because a context switch can occur even while the thread is executing kernel-mode code, the kernel cannot use a shared stack; each thread must have its own place to save its kernel-mode state.
 
 ---
 

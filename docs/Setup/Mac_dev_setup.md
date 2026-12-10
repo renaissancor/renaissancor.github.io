@@ -138,7 +138,7 @@ brew install duckdb postgresql@16 mysql
 |---|---|
 | **uv** | Fast Python package and project manager — the default for every Python project |
 | **pixi** | Conda-based cross-language environment manager (GPU/ML projects) |
-| **node** | JavaScript runtime (v26.x as of August 2026) |
+| **node** | JavaScript runtime (v26 LTS as of December 2026) |
 | **gh** | GitHub CLI — PRs, issues, API from the terminal |
 | **jq / ripgrep / tmux** | JSON wrangling, fast search, persistent sessions |
 | **ffmpeg** | Media pipelines (frame/audio extraction) |
@@ -250,7 +250,7 @@ Use `uv tool install` for CLI tools you want available globally (modern replacem
 
 ```bash
 # Example: MkDocs for static site generation (this site)
-uv tool install "mkdocs>=1.6,<2.0" --with mkdocs-material
+uv tool install "mkdocs>=1.6,<2.0" --with mkdocs-material --with mkdocs-static-i18n
 
 # Verify
 mkdocs --version
@@ -274,7 +274,7 @@ mkdocs gh-deploy    # deploy directly to GitHub Pages
 Node is installed as a standalone formula. For projects requiring a specific version, declare it in `package.json` `engines` or a `.nvmrc` and let your editor enforce it.
 
 ```bash
-node --version    # v26.x
+node --version    # v26.x (v26 LTS as of December 2026)
 npm --version
 ```
 

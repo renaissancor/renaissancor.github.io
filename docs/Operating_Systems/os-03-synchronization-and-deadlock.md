@@ -167,4 +167,4 @@ In most application code, **prevention via lock ordering** is the right tool: ch
 
 ---
 
-*Study notes — Windows-specific material based on 윤성우, 《윈도우즈 시스템 프로그래밍》 (book + lectures).*
+*Study notes.*

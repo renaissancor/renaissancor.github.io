@@ -220,7 +220,7 @@ winget install CoreyButler.NVMforWindows
 nvm install lts
 nvm use lts
 
-# Verify (v24+ LTS as of 2026)
+# Verify (v26.x; v26 LTS as of December 2026)
 node -v
 ```
 
@@ -388,7 +388,7 @@ claude
 - [ ] `cmake` available in terminal (`cmake --version`)
 - [ ] vcpkg cloned, bootstrapped, and integrated (`vcpkg integrate install`)
 - [ ] DirectX and ImGui packages installed via vcpkg
-- [ ] `node` installed via nvm-windows (v24+ LTS)
+- [ ] `node` installed via nvm-windows (v26 LTS as of December 2026)
 - [ ] `uv` installed, Python via `uv python install`
 - [ ] GitHub CLI installed and authenticated (`gh auth status`)
 - [ ] VS Code installed (`code --version`)

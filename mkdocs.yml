@@ -71,19 +71,11 @@ plugins:
 docs_dir: "docs"
 
 # ---------------------------------------------------------------------------
-# Navigation — canonical taxonomy (flat).
-#   Two discipline rules remove overlap:
-#     theory <-> platform        : OS theory -> Operating Systems;
-#                                  platform mechanics -> Windows/Linux Systems.
-#     translate <-> execute      : code -> machine code / disassembly -> Compilers
-#                                  & Low-Level; hardware behavior -> Computer Architecture.
-#     mechanism <-> concern       : the folder is the layer whose mechanism the post
-#                                  explains (one node's storage -> Data Systems; agreement
-#                                  across nodes -> Distributed). Concerns that cut across
-#                                  layers -- scale, measurement, llm-serving -- are tags
-#                                  in front matter, listed on tags.md. Posts graduate from
-#                                  ~/code/understudy; its README maps fields to folders.
-#   Raw daily notes + exam scratch are preserved under "Archive", pending distillation.
+# Navigation. One line per published post. Which folder a post belongs in,
+# the tag vocabulary, and the understudy field-to-folder table are defined in
+# meta/contracts/content.md; this block only lists and orders.
+# Ownership: the nav block is edited by the author role; the rest of this
+# file by the site role (meta/ARCHITECTURE.md).
 # ---------------------------------------------------------------------------
 nav:
   - Home: index.md
@@ -162,7 +154,3 @@ nav:
     - Setup/iterm2_setup.md
     - Setup/WSL_dev_setup.md
     - Setup/Win_dev_setup.md
-
-  # -------------------------------------------------------------------------
-  # Archive — raw study logs, pending distillation into topic posts.
-  # -------------------------------------------------------------------------

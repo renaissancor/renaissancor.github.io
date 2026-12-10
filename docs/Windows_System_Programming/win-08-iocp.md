@@ -195,8 +195,8 @@ queues ("strands"), or hand parsed packets to a dedicated logic thread. The
 I/O pool is fungible by design, so ownership of state has to be rebuilt above
 it. Linux's `io_uring` takes the opposite approach. A ring belongs to one
 thread and completions come back to that thread, so a server can make the
-I/O thread and the state owner the same thread. That contrast is the subject
-of the io_uring post in this series.
+I/O thread and the state owner the same thread. This post does not go
+further into io_uring.
 
 ### Accepting connections: `AcceptEx`
 
@@ -283,10 +283,10 @@ scales with active connections instead of all connections.
 | Overlapped + event | `WaitFor…Object(s)` | the waiting thread | 64 handles per wait |
 | Overlapped + completion routine (APC) | callback, during an alertable wait | the **issuing** thread | I/O pinned to its issuing thread |
 | **IOCP** | `GetQueuedCompletionStatus(Ex)` | **any** worker of the pool | ordering and session state must be rebuilt above it |
-| RIO | request and completion queues, registered buffers | (later post) | — |
+| RIO | request and completion queues, registered buffers | not covered here | — |
 
 ---
 
-*Part 1 extends the IOCP section of [win-04](win-04-async-io-and-iocp.md),
-which follows 윤성우, 《윈도우즈 시스템 프로그래밍》. Part 2 is server practice
-added on top of it.*
+*Part 1 began as the IOCP section of [win-04](win-04-async-io-and-iocp.md),
+which follows 윤성우, 《윈도우즈 시스템 프로그래밍》, and was moved here with
+corrections. Part 2 is server practice added on top of it.*
