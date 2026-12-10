@@ -126,8 +126,8 @@ answers later (ml-02) does not satisfy that rule as written (open question
 below).
 
 Source footers: posts derived from 윤성우, 《윈도우즈 시스템 프로그래밍》 carry
-the footer that names it. The footer must be true of the post (os-03's is
-not; see `TODO.md`).
+the footer that names it. The footer must be true of the post (os-03's was
+not; since 2026-12-10, owner decision, it reads `*Study notes.*`).
 
 ### Public test (hard rule, from understudy README)
 
