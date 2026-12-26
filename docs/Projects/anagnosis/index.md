@@ -14,6 +14,6 @@ The Byzantine Empire after Rome, sure. But the Ottomans, who conquered the Byzan
 
 Each dot is a state. Green means handed over, orange taken by force, purple only declared by the newcomer.
 
-There are 14 arrows so far. AI agents draft each case, and I approve it. New cases keep breaking my rules. There's no public site, and no game uses it yet. I'd like to make one with it someday. I also just enjoy this.
+There are 14 arrows so far. AI agents draft each case; I approve it. When a case breaks my rule, I change the rule. There's no public site, and no game uses it yet. I'd like to make one with it someday. I also just enjoy this.
 
 [How I decide](details.md) · [GitHub](https://github.com/renaissancor/anagnosis)

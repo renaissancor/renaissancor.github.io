@@ -27,11 +27,24 @@ Some cases need fine print:
 
 So far that makes 6 handed over, 5 taken by force and 3 only declared. Each arrow names a source; for now those are all Wikipedia articles.
 
-AI agents look up the sources and draft each case. I have approved all 14.
-
 One state can have two parents. The Ottomans conquered the Byzantines in 1453 and claimed their Roman title. In 1517 they conquered Egypt's Mamluks, where I trace their claim to lead the Muslim world as caliphs. Both arrows are orange because they record the conquests. Sources disagree on when the claim to be caliphs really began.
 
 ![The Ottoman Empire on the chart, with one arrow in from the Byzantines, one in from the Mamluks, and one out to Turkey](img/ottoman-two-parents.png)
+
+## When a case breaks the rule
+
+Then I change the rule, and that can reach back to arrows I had already approved. On 12 December I had the three Ottoman ones (1453, 1517 and 1922) checked again under the newer rules. All three arrows stood. But one detail under 1453 was wrong and had to be corrected, and one under 1517 was deleted because nothing was found to back it up.
+
+I haven't done that for every arrow yet.
+
+## Who does the work
+
+Mostly AI agents, each with a written job description. They remember nothing between runs, so whatever they need to know has to be in the repository.
+
+- **Librarians** each know one source, such as Wikipedia or Wikidata. They answer questions and aren't allowed to edit the data.
+- **A drafter** takes one case at a time and lays out the evidence.
+- **I** decide. No new arrow goes in until I approve it, and I have approved all 14.
+- **An auditor** checks the work, and it's never the agent that wrote it. Its instructions begin: "You did not write this work; prove it wrong."
 
 ## What didn't work: a score
 
