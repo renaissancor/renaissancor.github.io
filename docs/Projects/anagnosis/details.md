@@ -56,7 +56,7 @@ The program still suggests about 3,800 pairs, but only as guesses. Follow its gu
 
 ![The 14 decided arrows in colour, over a grey mesh of about 3,800 guesses by a program](img/script-guesses-behind-decided.png)
 
-*Colour: my 14 arrows. Grey: the program's guesses, which the chart calls "candidates".*
+*Colour: my 14 arrows. Grey: the program's guesses, which the chart calls "computed candidates".*
 
 ## Do others get the same answer?
 
@@ -67,11 +67,21 @@ I had the rules and a sheet of facts given to three AI models, to see whether th
 
 Eight cases is a small test, and the models can agree and still be wrong.
 
+## What the arrows sit on
+
+Underneath the arrows is a much wider layer: **history tables for 72 regions**, on every inhabited continent. Each one goes era by era and shows who held, or lived in, each part of the region. Europe has the most, 24 of the 72. They still need work: the dates in some boxes don't line up yet with the state they link to.
+
+There is also a map of 56 territories, linked where the same state held both at some point, and family trees for religions, languages and peoples.
+
+![A world map with territories as glowing dots, joined by lines where the same state held both at some point](img/territory-map.png)
+
+None of this decides who came after whom. The program builds its guesses from the territories, religions, languages, peoples and dates, not from the tables, and a guess is only evidence.
+
 ## What's open
 
 - **Russia.** Moscow, the Tsardom and the Russian Empire are three separate dots. I've decided they are one state under bigger and bigger names, but I haven't merged them yet. The governments between 1917 and 1922 are missing too, so no arrow leads into the Soviet Union.
 - **When a claim ends.** Moscow was called the "Third Rome", after Rome and Constantinople. Peter the Great set the idea aside, but I found no act that formally dropped it. I decided to let the claim run to 1917, marked as disputed, but I haven't changed the data yet. It still says 1721.
-- **Most of the world.** Only 18 of the 496 states have an arrow. None is in the Americas or in Africa south of the Sahara.
+- **Most of the arrows.** The tables reach every inhabited continent, but only 18 of the 496 states have an arrow so far. None is in the Americas or in Africa south of the Sahara. I'm not done.
 - **The game.** Nothing uses this yet, and there is no public site. The code and data are on GitHub, and you can run it yourself if you know how.
 
 The data, the rules and the notes behind the decisions are on [GitHub](https://github.com/renaissancor/anagnosis).
