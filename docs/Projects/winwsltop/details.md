@@ -14,7 +14,7 @@ btop is a system monitor a lot of people use, and the big graphs here are modell
 
 I'd made similar tools before. Looking at those, I figured I needed one at home too.
 
-That's what I'd like this project to show. With AI writing much of the code, a monitoring tool for a single machine is easy to tailor to your own situation now. My personal view is that anyone who runs systems for a living should be able to do that, instead of settling for the general one. The first version was public the day after my first commit. It had three screens, with Windows and Linux programs in two separate lists. The single list came a few days later and isn't on GitHub yet.
+That's what I'd like this project to show. With AI writing much of the code, a monitoring tool for a single machine is easy to tailor to your own situation now. My personal view is that anyone who runs systems for a living can do that, instead of settling for the general one. The first version was public the day after my first commit. It had three screens, with Windows and Linux programs in two separate lists. The single list came a few days later and isn't on GitHub yet.
 
 ## The hard part: neither side can see the other
 

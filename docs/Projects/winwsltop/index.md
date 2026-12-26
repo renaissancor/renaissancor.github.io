@@ -12,7 +12,7 @@ winwsltop puts Windows programs and Linux programs in one list, so I can see wha
 
 Ready-made tools each show me half. Windows lumps all of Linux into one entry, `vmmemWSL`. btop, a popular system monitor, sees only Linux programs when run inside Linux.
 
-I'd already made similar tools, and they made me want one at home. AI wrote much of the code. I think a monitoring tool for a single machine is easy to tailor now, and anyone who runs systems for a living should be able to do it. This one fits mine.
+I'd already made similar tools, and they made me want one at home. AI wrote much of the code. I think a monitoring tool for a single machine is easy to tailor now, and anyone who runs systems for a living can do it. This one fits mine.
 
 It can also estimate each system's share of the graphics card, but not which Linux program.
 
