@@ -30,4 +30,12 @@ title: "Projects"
 
     A school simulation game: which courses lead to which major, and why sharing homework makes one kid feel helpful and another feel used.
 
+-   <!-- card: io-uring-net-engine -->
+
+    [![10,000 small dots in groups of ten. One group is enlarged: one player says hi and the other nine hear it](io-uring-net-engine/img/ten-thousand-players-in-rooms-of-ten.png){ style="width:100%;aspect-ratio:3/2;object-fit:contain;background:#0b1220" }](io-uring-net-engine/index.md)
+
+    **[io-uring-net-engine](io-uring-net-engine/index.md)**
+
+    When thousands of players talk at once, how does the server keep up?
+
 </div>

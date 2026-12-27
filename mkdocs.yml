@@ -93,6 +93,9 @@ nav:
     - Ludus:
       - Projects/ludus/index.md
       - Projects/ludus/details.md
+    - io-uring-net-engine:
+      - Projects/io-uring-net-engine/index.md
+      - Projects/io-uring-net-engine/details.md
   - Tags: tags.md
 
   - Glossary:
