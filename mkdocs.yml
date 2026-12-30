@@ -119,6 +119,7 @@ nav:
     - Architecture/arch-02-roofline-model.md
     - Architecture/arch-03-gpu-memory-budget-llm-serving.md
     - Architecture/arch-04-constrained-decoding-llm-serving.md
+    - Architecture/arch-05-logprob-tail-instability.md
 
   - Compilers & Low-Level:
     - Compilers/asm-02-stack-frames-calling-conventions.md
@@ -158,6 +159,7 @@ nav:
     - Data_Systems/db-07-clustered-vs-heap-and-joins.md
     - Data_Systems/db-08-sqld-cheat-sheet.md
     - Data_Systems/db-09-sqld-mock-exam.md
+    - Data_Systems/db-10-sql-clients-and-read-only-guards.md
 
   - Distributed Systems:
     - Distributed/dist-01-replication-health-and-time.md
